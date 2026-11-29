@@ -1,0 +1,19 @@
+{
+  "name": "infr3120-assignment-3",
+  "version": "1.0.0",
+  "description": "Vehicle maintenance tracker",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "cookie-parser": "~1.4.4",
+    "debug": "~2.6.9",
+    "ejs": "~2.6.1",
+    "express": "~4.16.1",
+    "http-errors": "~1.6.3",
+    "mongoose": "^9.12.1",
+    "morgan": "~1.9.1"
+  }
+}
