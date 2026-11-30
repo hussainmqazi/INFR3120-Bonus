@@ -1,0 +1,130 @@
+/* Main website colours */
+body {
+    background-color: #141414;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navigation */
+.site-nav {
+    background-color: black;
+    border-bottom: 3px solid #e12632;
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-size: 25px;
+    font-weight: bold;
+    font-style: italic;
+}
+
+.brand-accent {
+    color: #e12632;
+}
+
+.nav-link {
+    color: white;
+}
+
+.nav-link:hover {
+    color: #e12632;
+}
+
+/* Page spacing */
+.page-content {
+    flex: 1;
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+/* Home page */
+.hero {
+    background-color: #202020;
+    text-align: center;
+    border-bottom: 4px solid #e12632;
+    padding: 70px 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: bold;
+    font-style: italic;
+}
+
+.hero h1 span {
+    color: #e12632;
+}
+
+.hero p {
+    margin: 20px 0;
+}
+
+.about {
+    margin-top: 40px;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-danger {
+    background-color: #c71f2d;
+    border-color: #c71f2d;
+}
+
+.btn-primary:hover,
+.btn-danger:hover {
+    background-color: #a61622;
+    border-color: #a61622;
+}
+
+.btn-outline-secondary {
+    color: white;
+    border-color: white;
+}
+
+.btn-outline-danger {
+    color: #ff737c;
+    border-color: #ff737c;
+}
+
+/* Service records */
+.record-card {
+    background-color: #202020;
+    border-top: 3px solid #e12632;
+    padding: 20px;
+    margin-bottom: 20px;
+    height: 100%;
+}
+
+.example-line {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #555;
+    padding: 10px 0;
+}
+
+.record-actions {
+    margin-top: 15px;
+}
+
+.eyebrow {
+    color: #ff414c;
+}
+
+/* Forms */
+.record-form {
+    background-color: #202020;
+    padding: 25px;
+    max-width: 650px;
+    border-top: 3px solid #e12632;
+}
+
+/* Footer */
+.site-footer {
+    background-color: black;
+    border-top: 2px solid #e12632;
+    padding: 20px 0;
+    margin-top: auto;
+}
