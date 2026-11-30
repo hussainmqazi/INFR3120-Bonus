@@ -1,0 +1,33 @@
+<%- include ../partials/header.ejs %>
+<%- include ../partials/main_nav.ejs %>
+
+<main class="container page-content">
+
+    <h1>Delete Record</h1>
+
+    <div class="record-form">
+
+        <p>Are you sure you want to delete this record?</p>
+
+        <h2><%= record.vehicle %></h2>
+
+        <p><%= record.service %></p>
+
+        <!-- Confirm before deleting -->
+        <form method="post" action="/services/delete/<%= record._id %>">
+
+            <button type="submit" class="btn btn-danger">
+                Yes, Delete
+            </button>
+
+            <a href="/services" class="btn btn-outline-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</main>
+
+<%- include ../partials/footer.ejs %>

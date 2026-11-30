@@ -1,0 +1,53 @@
+<%- include ../partials/header.ejs %>
+<%- include ../partials/main_nav.ejs %>
+
+<main class="container page-content">
+
+    <h1>Service Records</h1>
+
+    <p>View and manage your vehicle maintenance records.</p>
+
+    <a href="/services/add" class="btn btn-primary mb-4">
+        Add Record
+    </a>
+
+    <div class="row g-3">
+
+        <!-- Display each service record -->
+        <% for (let count = 0; count < serviceList.length; count++) { %>
+
+            <div class="col-md-4">
+
+                <div class="record-card">
+
+                    <h2><%= serviceList[count].vehicle %></h2>
+
+                    <p>Service: <%= serviceList[count].service %></p>
+
+                    <p>Date: <%= serviceList[count].date %></p>
+
+                    <p>Cost: $<%= serviceList[count].cost %></p>
+
+                    <p>Status: <%= serviceList[count].status %></p>
+
+                    <a href="/services/edit/<%= serviceList[count]._id %>"
+                       class="btn btn-outline-secondary">
+                        Edit
+                    </a>
+
+                    <a href="/services/delete/<%= serviceList[count]._id %>"
+                       class="btn btn-outline-danger">
+                        Delete
+                    </a>
+
+                </div>
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+</main>
+
+<%- include ../partials/footer.ejs %>
