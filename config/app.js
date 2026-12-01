@@ -80,6 +80,8 @@ app.use(function(req, res, next) {
 
 // Error page
 app.use(function(err, req, res, next) {
+    console.error(err.name, err.message);
+
     res.status(err.status || 500);
 
     res.render('error', {
