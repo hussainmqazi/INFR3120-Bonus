@@ -16,9 +16,27 @@
                 <a class="nav-link" href="/services">Records</a>
             </li>
 
-            <li class="nav-item">
-                <a class="nav-link" href="/services/add">Add Record</a>
-            </li>
+            <% if (user) { %>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/services/add">Add Record</a>
+                </li>
+
+                <li class="nav-item">
+                    <form action="/logout" method="POST">
+                        <button type="submit" class="btn btn-danger">
+                            Logout
+                        </button>
+                    </form>
+                </li>
+
+            <% } else { %>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/login">Login</a>
+                </li>
+
+            <% } %>
 
         </ul>
 

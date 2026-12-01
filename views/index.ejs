@@ -19,9 +19,19 @@
             View Records
         </a>
 
-        <a href="/services/add" class="btn btn-outline-secondary">
-            Add Record
-        </a>
+        <% if (user) { %>
+
+            <a href="/services/add" class="btn btn-outline-secondary">
+                Add Record
+            </a>
+
+        <% } else { %>
+
+            <a href="/login" class="btn btn-outline-secondary">
+                Login
+            </a>
+
+        <% } %>
 
     </section>
 
@@ -32,7 +42,8 @@
 
         <p>
             GarageLog helps you organize your vehicle's service history.
-            You can add, view, edit and delete maintenance records.
+            Anyone can view maintenance records, but you must log in
+            to add, edit or delete them.
         </p>
 
     </section>

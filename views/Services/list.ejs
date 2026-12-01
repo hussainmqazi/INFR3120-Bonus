@@ -5,11 +5,23 @@
 
     <h1>Service Records</h1>
 
-    <p>View and manage your vehicle maintenance records.</p>
+    <p>View your vehicle maintenance records.</p>
 
-    <a href="/services/add" class="btn btn-primary mb-4">
-        Add Record
-    </a>
+    <% if (user) { %>
+
+        <a href="/services/add" class="btn btn-primary mb-4">
+            Add Record
+        </a>
+
+    <% } else { %>
+
+        <p>Login to add, edit or delete records.</p>
+
+        <a href="/login" class="btn btn-primary mb-4">
+            Login
+        </a>
+
+    <% } %>
 
     <div class="row g-3">
 
@@ -30,15 +42,20 @@
 
                     <p>Status: <%= serviceList[count].status %></p>
 
-                    <a href="/services/edit/<%= serviceList[count]._id %>"
-                       class="btn btn-outline-secondary">
-                        Edit
-                    </a>
+                    <!-- Only logged in users can edit or delete -->
+                    <% if (user) { %>
 
-                    <a href="/services/delete/<%= serviceList[count]._id %>"
-                       class="btn btn-outline-danger">
-                        Delete
-                    </a>
+                        <a href="/services/edit/<%= serviceList[count]._id %>"
+                           class="btn btn-outline-secondary">
+                            Edit
+                        </a>
+
+                        <a href="/services/delete/<%= serviceList[count]._id %>"
+                           class="btn btn-outline-danger">
+                            Delete
+                        </a>
+
+                    <% } %>
 
                 </div>
 

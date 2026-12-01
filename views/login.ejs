@@ -1,0 +1,23 @@
+<%- include partials/header.ejs %>
+<%- include partials/main_nav.ejs %>
+
+<main class="container text-center py-5">
+    <h1>Login to GarageLog</h1>
+    <p>Sign in to add, edit or delete service records.</p>
+
+    <form action="/auth/google" method="GET" class="mb-3">
+        <button type="submit" class="btn btn-danger">
+            Login with Google
+        </button>
+    </form>
+
+    <form action="/auth/github" method="GET" class="mb-3">
+        <button type="submit" class="btn btn-dark">
+            Login with GitHub
+        </button>
+    </form>
+
+    <a href="/services">Continue as Guest</a>
+</main>
+
+<%- include partials/footer.ejs %>

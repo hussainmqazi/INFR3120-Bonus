@@ -4,6 +4,8 @@ let path = require('path');
 let cookieParser = require('cookie-parser');
 let logger = require('morgan');
 let mongoose = require('mongoose');
+let session = require('express-session');
+let passport = require('passport');
 
 let indexRouter = require('../routes/index');
 let serviceRouter = require('../routes/service');
@@ -33,6 +35,32 @@ app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
+
+// Keep users logged in
+app.set('trust proxy', 1);
+
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: 'auto'
+    }
+}));
+
+// Set up Passport
+app.use(passport.initialize());
+app.use(passport.session());
+
+require('./auth');
+
+// Make the user available to the pages
+app.use(function(req, res, next) {
+    res.locals.user = req.user || null;
+    next();
+});
 
 // Load CSS and Bootstrap
 app.use(express.static(path.join(__dirname, '../public')));

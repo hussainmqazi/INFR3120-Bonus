@@ -2,6 +2,14 @@ let express = require('express');
 let router = express.Router();
 let Service = require('../models/service');
 
+// Check if the user is logged in
+function requireAuth(req, res, next) {
+    if (!req.isAuthenticated()) {
+        return res.redirect('/login');
+    }
+    next();
+}
+
 // Display all service records
 router.get('/', async(req, res, next) => {
     try {
@@ -15,8 +23,9 @@ router.get('/', async(req, res, next) => {
         next(err);
     }
 });
+
 // Open the add record page
-router.get('/add', function(req, res, next) {
+router.get('/add', requireAuth, function(req, res, next) {
     res.render('Services/form', {
         title: 'Add Record',
         record: {},
@@ -25,7 +34,7 @@ router.get('/add', function(req, res, next) {
 });
 
 // Save a new service record
-router.post('/add', async(req, res, next) => {
+router.post('/add', requireAuth, async(req, res, next) => {
     try {
         let record = new Service({
             vehicle: req.body.vehicle,
@@ -41,8 +50,9 @@ router.post('/add', async(req, res, next) => {
         next(err);
     }
 });
+
 // Get the selected record
-router.get('/edit/:id', async(req, res, next) => {
+router.get('/edit/:id', requireAuth, async(req, res, next) => {
     try {
         let records = await Service.find({
             _id: req.params.id
@@ -66,7 +76,7 @@ router.get('/edit/:id', async(req, res, next) => {
 });
 
 // Save the updated information
-router.post('/edit/:id', async(req, res, next) => {
+router.post('/edit/:id', requireAuth, async(req, res, next) => {
     try {
         let records = await Service.find({
             _id: req.params.id
@@ -93,8 +103,9 @@ router.post('/edit/:id', async(req, res, next) => {
         next(err);
     }
 });
+
 // Open the delete confirmation page
-router.get('/delete/:id', async(req, res, next) => {
+router.get('/delete/:id', requireAuth, async(req, res, next) => {
     try {
         let records = await Service.find({
             _id: req.params.id
@@ -117,7 +128,7 @@ router.get('/delete/:id', async(req, res, next) => {
 });
 
 // Delete the selected record
-router.post('/delete/:id', async(req, res, next) => {
+router.post('/delete/:id', requireAuth, async(req, res, next) => {
     try {
         await Service.deleteOne({
             _id: req.params.id
